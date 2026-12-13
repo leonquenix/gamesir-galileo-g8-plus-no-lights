@@ -1,88 +1,114 @@
 # GameSir G8+ (Galileo) Bluetooth: LED 5% / off
 
-A **1-byte** patch for the official **GameSir G8+ Bluetooth** firmware **2.20** that changes the two LED
-brightness levels (the main button LED and, when connected over USB, the M button LED):
+*[English below](#english)*
 
-| Mode | Stock firmware | With this patch |
+Um patch de **1 byte** no firmware oficial **2.20** do **GameSir G8+ Bluetooth** que muda os dois níveis de brilho
+do LED (botão principal e, no cabo USB, o LED do botão M):
+
+| Modo | Firmware original | Com este patch |
 |---|---|---|
-| Normal | 100% | **5%** (the same brightness as the stock dim mode) |
-| Dim mode (**hold M + "+" for 5 s**) | 5% | **Off** |
+| Normal | 100% | **5%** (o mesmo brilho do antigo modo fraco) |
+| Modo fraco (**M + "+" por 5 s**) | 5% | **Apagado** |
 
-The shortcut is unchanged (**hold M + "+" for 5 seconds** to toggle), and the selected level is still saved when
-the controller is turned off. It works in every mode (Xbox, DS4, Android) and over both Bluetooth and USB.
+O atalho continua o mesmo (**segure M + "+" por 5 segundos** para alternar), e o modo escolhido continua salvo
+quando o controle é desligado. Vale para todos os modos (Xbox, DS4, Android) e conexões (Bluetooth e USB).
 
-> **Use at your own risk.** Flashing modified firmware can make the controller unusable and comes with no
-> warranty. Tested on **one** controller. This project is not affiliated with GameSir.
+> **Use por sua conta e risco.** Gravar firmware modificado pode deixar o controle inutilizável e não tem
+> garantia. Foi testado em **um** controle. Este projeto não tem relação com a GameSir.
 
-## Requirements
+## O que você precisa
 
-- A **GameSir G8+ Bluetooth** (not the wired MFi model) on firmware **2.20**.
-- GameSir's official firmware **2.20** (`g8-bluetooth-firmware-2.20.zip`, or the `ota.bin` inside it).
-  It is **not** included in this repository because it belongs to GameSir. The script only accepts the exact
-  official file (`ota.bin` sha256: `8e5d2d0c49eecbc9e9bad78adf11e9e43a501c088693c9fdd4eea46978768160`).
-- [Node.js](https://nodejs.org) (any recent version; no extra packages).
-- The GameSir app on your phone, to install the file.
+- **GameSir G8+ Bluetooth** (não o MFi com cabo) com o firmware **2.20**.
+- O firmware oficial **2.20** da GameSir (`g8-bluetooth-firmware-2.20.zip`, ou o `ota.bin` de dentro dele).
+  Ele **não** vem neste repositório: é da GameSir. O script só aceita o arquivo oficial exato
+  (sha256 do `ota.bin`: `8e5d2d0c49eecbc9e9bad78adf11e9e43a501c088693c9fdd4eea46978768160`).
+- [Node.js](https://nodejs.org) (qualquer versão recente; nenhum pacote extra).
+- O app da GameSir no celular, para instalar o arquivo.
 
-## Usage
+## Como usar
 
-1. Download this repository (**Code → Download ZIP**) and extract it.
-2. Put the official `g8-bluetooth-firmware-2.20.zip` in the same folder.
-3. Open a terminal in that folder and run:
+1. Baixe este repositório (**Code → Download ZIP**) e descompacte.
+2. Coloque o `g8-bluetooth-firmware-2.20.zip` oficial na mesma pasta.
+3. Abra um terminal nessa pasta e rode:
 
    ```
    node build.js g8-bluetooth-firmware-2.20.zip
    ```
 
-   This creates `g8-bluetooth-firmware-2.30.zip`. The version number 2.30 only makes the GameSir app accept the
-   file as newer than 2.20.
-4. Copy `g8-bluetooth-firmware-2.30.zip` to your phone.
-5. In the GameSir app, run a firmware update using **local file** and select that zip. Keep the controller on
-   and close to the phone until it finishes.
-6. If the controller was paired with a device, remove the old pairing and pair it again.
+   Ele gera `g8-bluetooth-firmware-2.30.zip`. O número 2.30 é só para o app da GameSir aceitar o arquivo como
+   uma versão mais nova que a 2.20.
+4. Copie o `g8-bluetooth-firmware-2.30.zip` para o celular.
+5. No app da GameSir, faça a atualização de firmware escolhendo **arquivo local** e selecione esse zip.
+   Deixe o controle ligado e perto do celular até terminar.
+6. Se o controle estava pareado com algum aparelho, remova o pareamento antigo e pareie de novo.
 
-Done: the LED now starts at 5%. Hold **M + "+" for 5 seconds** to turn it off, and again to go back to 5%.
+Pronto: o LED já começa em 5%. Segure **M + "+" por 5 segundos** para apagar e de novo para voltar aos 5%.
 
-## Going back to stock
+## Voltar ao original
 
-The app only installs a version higher than the last one installed. Rename the **official** zip (without
-extracting it) to a higher version, for example `g8-bluetooth-firmware-2.31.zip`, and install it as a local file.
+O app só instala uma versão maior que a última instalada. Renomeie o zip **oficial** (sem descompactar) para
+uma versão maior, por exemplo `g8-bluetooth-firmware-2.31.zip`, e instale como arquivo local.
 
-If the controller stops responding: while it is on, hold **screenshot + Start for ~1 s** (recovery mode,
-light blue blinking) and update it with the GameSir app. There is no guarantee that recovery works in every case.
+Se o controle parar de responder: com ele ligado, segure **screenshot + Start por ~1 s** (modo de recuperação,
+luz azul clara piscando) e atualize pelo app da GameSir. Não há garantia de que a recuperação funcione em todos
+os casos.
 
-## Side effects
+## Efeitos colaterais
 
-- Nothing besides the LED changes: input, sticks, Bluetooth, USB, rumble and modes are stock. The replaced
-  instruction has the same size and the same execution time.
-- In **off** mode, the status light (pairing blink, mode colour, charging, low battery) is off as well. Switch
-  back to 5% when you need to see it.
-- At 5% each colour channel only has 4 levels, so fade effects look stepped. This is the same as the stock dim mode.
+- Nada além do LED muda: entrada, sticks, Bluetooth, USB, vibração e modos são os do firmware original.
+  A instrução trocada tem o mesmo tamanho e o mesmo tempo de execução.
+- No modo **apagado**, as indicações pela luz (pareamento piscando, cor do modo, carregamento, bateria fraca)
+  também ficam apagadas. Volte para 5% quando precisar vê-las.
+- Em 5% cada cor tem só 4 níveis, então efeitos de fade aparecem em degraus. É igual ao modo fraco original.
 
-## How it works
+## Como funciona
 
-Addresses are in the decrypted image (address = file offset + `0x1E00000`). The chip is a Jieli (pi32v2 CPU).
+Endereços na imagem descriptografada (endereço = offset no arquivo + `0x1E00000`). O chip é Jieli (CPU pi32v2).
 
-- The task that renders the 8 LEDs (`0x1E13626`..`0x1E13820`) computes each colour channel as `colour >> 2` and
-  writes it to the buffer sent to the hardware.
-- With dim mode on (a saved flag, toggled by the M + "+" combo), the function at `0x1E12DF0` applies
-  `(x >> 4) & 0x0F0F0F` on top of that: `colour >> 6` in total, the stock "5%".
-- The patch changes `r1 = r1 >> 2` to `r1 = r1 >> 6` at `0x1E137AC` (`91 a2` → `91 a6`). Normal mode now gives
-  `colour >> 6` (the old 5%) and dim mode gives `(colour >> 6) >> 4` = 0.
+- A tarefa que desenha os 8 LEDs (`0x1E13626`..`0x1E13820`) calcula cada canal de cor como `cor >> 2` e grava o
+  resultado no buffer que vai para o hardware.
+- Com o modo fraco ligado (flag salva, alternada pelo combo M + "+"), a função `0x1E12DF0` aplica
+  `(x >> 4) & 0x0F0F0F` por cima: no total `cor >> 6`, os "5%" originais.
+- O patch troca `r1 = r1 >> 2` por `r1 = r1 >> 6` em `0x1E137AC` (`91 a2` → `91 a6`). O modo normal passa a dar
+  `cor >> 6` (o antigo 5%) e o modo fraco `(cor >> 6) >> 4` = 0.
 
-The patch lives in [`patch/edits_led_dim.txt`](patch/edits_led_dim.txt), in controller-mod-tool's `offset:bytes`
-format, and can be combined with that project's mods. [`build.js`](build.js) decrypts the firmware, applies the
-patch, recomputes the CRCs, encrypts it again and checks that no other byte changed.
+O patch fica em [`patch/edits_led_dim.txt`](patch/edits_led_dim.txt), no formato `offset:bytes` do
+controller-mod-tool, e pode ser combinado com os mods de lá. O [`build.js`](build.js) descriptografa o firmware,
+aplica o patch, recalcula os CRCs, criptografa de novo e confere que nenhum outro byte mudou.
 
-## Credits
+## Créditos
 
-- **[jun182/controller-mod-tool](https://github.com/jun182/controller-mod-tool)** (MIT): all the groundwork on the
-  G8+ firmware (encryption, file format, CRCs, patch format and the GameSir app install method). `build.js` is a
-  Node.js adaptation of that project's `g8fw.py`. If you want more mods (independent back buttons, input speed,
-  stick smoothing, screenshot button and more), use the original project.
-- **[enij90/legion-g9-firmware](https://github.com/enij90/legion-g9-firmware)**: the Lenovo Legion G9 work (same
-  Jieli chip family) that controller-mod-tool builds on.
-- Jieli, for the pi32v2 toolchain used to disassemble the firmware and assemble the new instruction.
+- **[jun182/controller-mod-tool](https://github.com/jun182/controller-mod-tool)** (MIT): todo o trabalho de base
+  do firmware do G8+ (criptografia, formato do arquivo, CRCs, formato dos patches e o método de instalação pelo
+  app). O `build.js` é uma adaptação em Node do `g8fw.py` desse projeto. Se você quer mais mods (botões traseiros
+  independentes, velocidade de entrada, suavização dos sticks, botão de screenshot etc.), use o projeto original.
+- **[enij90/legion-g9-firmware](https://github.com/enij90/legion-g9-firmware)**: o trabalho no Lenovo Legion G9
+  (mesma família de chips Jieli) em que o controller-mod-tool se baseou.
+- A Jieli, pelo toolchain pi32v2 usado para desmontar o firmware e montar a instrução nova.
 
-## License
+## Licença
 
-MIT, like the original project. See [LICENSE](LICENSE).
+MIT, como o projeto original. Veja [LICENSE](LICENSE).
+
+---
+
+## English
+
+A **1-byte** patch for the official **GameSir G8+ Bluetooth** firmware **2.20** that changes the two LED
+brightness levels (main button, plus the M button LED when on USB): normal **100% → 5%**, dim mode
+(**hold M + "+" for 5 s**) **5% → off**. The shortcut and the saved setting work as before, in every mode
+and connection. **Use at your own risk**: tested on one controller. Not affiliated with GameSir.
+
+**Use:** get the official `g8-bluetooth-firmware-2.20.zip` from GameSir (not included here), install
+[Node.js](https://nodejs.org), then run `node build.js g8-bluetooth-firmware-2.20.zip`. Copy the resulting
+`g8-bluetooth-firmware-2.30.zip` to your phone and install it with the GameSir app as a **local file**.
+To go back, rename the official zip to a higher version (e.g. `2.31`) and install it the same way.
+Recovery: hold **screenshot + Start ~1 s** and update with the GameSir app.
+
+**How it works:** the LED render task outputs each colour channel as `colour >> 2`; the dim flag adds
+`>> 4` (`0x1E12DF0`). The patch changes `r1 = r1 >> 2` to `r1 = r1 >> 6` at `0x1E137AC`, so normal = old
+dim level and dim = 0. In the off mode the status light (pairing, mode, charging) is off too.
+
+**Credits:** built on [jun182/controller-mod-tool](https://github.com/jun182/controller-mod-tool) (MIT):
+firmware format, crypto, CRCs and the app install method; `build.js` is a Node port of its `g8fw.py`.
+That project in turn credits [enij90/legion-g9-firmware](https://github.com/enij90/legion-g9-firmware).
