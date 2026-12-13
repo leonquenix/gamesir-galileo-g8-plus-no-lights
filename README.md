@@ -1,5 +1,15 @@
 # GameSir G8+ (Galileo) Bluetooth: LED 5% / off
 
+## The problem
+
+There is no official way to turn the lights off on the G8+. Worse, when you connect it over USB, the M button
+lights up too. Even covering it with black tape doesn't help: the light still bleeds through.
+
+## The solution
+
+This firmware patch turns the dim lighting mode into no lighting at all. You get two modes, **5%** and **0%**,
+and you switch between them the usual way: **hold M + "+" for 5 seconds**.
+
 A **1-byte** patch for the official **GameSir G8+ Bluetooth** firmware **2.20** that changes the two LED
 brightness levels (the main button LED and, when connected over USB, the M button LED):
 
