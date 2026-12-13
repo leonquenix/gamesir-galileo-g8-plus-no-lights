@@ -1,0 +1,6 @@
+# LED brightness levels 5% / 0% instead of 100% / 5% (G8+ BT 2.20). NOT tested on hardware.
+# LED render task 0x1E13626..0x1E13820 (8 LEDs, Home + M): per channel, output = colour >> 2 (buffer 0x6B00+1844,
+# sent by 0x1E1383E). With the dim flag on (M + '+' 5 s, saved), 0x1E12DF0 then does (x >> 4) & 0x0F0F0F
+# -> colour >> 6 overall = the stock "5%".
+# 0x1E137AC 'r1 = r1 >> 2' -> 'r1 = r1 >> 6': normal = colour >> 6 (= stock dim level), dim = that >> 4 = 0 (off).
+137ac:91a6   # was 91 a2 "r1 = r1 >> 2"
