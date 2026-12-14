@@ -33,6 +33,12 @@ the controller is turned off. It works in every mode (Xbox, DS4, Android) and ov
 - [Node.js](https://nodejs.org) (any recent version; no extra packages).
 - The GameSir app on your phone, to install the file.
 
+## Where to find the 2.20 firmware?
+
+GameSir shares the official firmware files on the **official GameSir Discord server**: look in the **G8+**
+category for `g8-bluetooth-firmware-2.20.zip`. Download the zip as it is; `build.js` checks that it is the exact
+official 2.20 file and refuses anything else.
+
 ## Usage
 
 1. Download this repository (**Code → Download ZIP**) and extract it.
